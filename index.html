@@ -1,0 +1,32 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>H4YZ1N Grau 2 Xbox</title>
+<style>body{margin:0;background:#050510;color:#0ff;font-family:monospace;overflow:hidden}
+#hud{position:fixed;inset:3vh 3vw;pointer-events:none}#title{font-size:34px;font-weight:bold}
+#score{font-size:22px;color:#0f6}canvas{display:block;width:100vw;height:100vh}
+#help{position:fixed;left:3vw;bottom:3vh;color:#fff;background:#000a;padding:12px}</style></head>
+<body><canvas id="c"></canvas><div id="hud"><div id="title">H4YZ1N GRAU 2</div><div id="score">Pontos: 0 · Grau: 0°</div></div>
+<div id="help">Controle/teclado: ↑ acelerar · ↓ frear · ←/→ equilibrar o grau · A acelerar · B frear</div>
+<script>
+var c=document.getElementById('c'),x=c.getContext('2d');function rs(){c.width=innerWidth;c.height=innerHeight}addEventListener('resize',rs);rs();
+var speed=0,angle=0,balance=0,score=0,keys={},off=0;
+addEventListener('keydown',e=>keys[e.key]=1);addEventListener('keyup',e=>keys[e.key]=0);
+function loop(){
+ var gp=navigator.getGamepads&&navigator.getGamepads()[0];
+ var up=keys.ArrowUp||keys.w||(gp&&gp.buttons[0].pressed),down=keys.ArrowDown||keys.s||(gp&&gp.buttons[1].pressed);
+ var left=keys.ArrowLeft||keys.a||(gp&&gp.axes[0]<-0.4),right=keys.ArrowRight||keys.d||(gp&&gp.axes[0]>0.4);
+ speed=Math.max(0,Math.min(180,speed+(up?1.2:0)-(down?2:0)-0.15));
+ angle=Math.max(0,Math.min(75,angle+(up&&speed>35?0.35:0)-(down?0.8:0)+(left?-0.5:0)+(right?0.5:0)));
+ if(angle>20&&angle<65)score+=Math.round(angle/10); if(angle>=74){score=Math.max(0,score-50);angle=35}
+ off=(off+speed/8)%120;
+ x.fillStyle='#0a0a2a';x.fillRect(0,0,c.width,c.height);
+ x.fillStyle='#ff0';x.beginPath();x.arc(c.width*0.82,c.height*0.18,45,0,7);x.fill();
+ x.fillStyle='#222';x.fillRect(0,c.height*0.72,c.width,c.height*0.28);
+ x.fillStyle='#fff';for(var i=-1;i<14;i++)x.fillRect(i*120-off,c.height*0.85,70,8);
+ var bx=c.width*0.42,by=c.height*0.72;
+ x.save();x.translate(bx,by);x.rotate(-angle*Math.PI/180);
+ x.strokeStyle='#0ff';x.lineWidth=10;x.beginPath();x.arc(-70,0,34,0,7);x.stroke();x.beginPath();x.arc(80,0,34,0,7);x.stroke();
+ x.strokeStyle='#f0f';x.lineWidth=14;x.beginPath();x.moveTo(-70,0);x.lineTo(-5,-55);x.lineTo(55,-45);x.lineTo(80,0);x.stroke();
+ x.strokeStyle='#fff';x.lineWidth=12;x.beginPath();x.moveTo(-5,-55);x.lineTo(5,-105);x.lineTo(45,-80);x.stroke();
+ x.fillStyle='#ff0';x.beginPath();x.arc(12,-122,20,0,7);x.fill();x.restore();
+ document.getElementById('score').textContent='Pontos: '+score+' · Grau: '+Math.round(angle)+'° · '+Math.round(speed)+' km/h';
+ requestAnimationFrame(loop)}loop();
+</script></body></html>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" IgnorableNamespaces="uap rescap">
+<Identity Name="H4YZ1N.Grau2Xbox" Publisher="CN=H4YZ1N" Version="1.0.0.0" />
+<Properties><DisplayName>H4YZ1N Grau 2 Xbox</DisplayName><PublisherDisplayName>H4YZ1N</PublisherDisplayName><Logo>Assets\StoreLogo.png</Logo></Properties>
+<Dependencies><TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.16299.0" MaxVersionTested="10.0.22621.0" /></Dependencies>
+<Resources><Resource Language="pt-BR" /></Resources>
+<Applications><Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="H4Grau2.App">
+<uap:VisualElements DisplayName="H4YZ1N Grau 2 Xbox" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" Description="Grau 2 no Xbox" BackgroundColor="black" />
+</Application></Applications>
+<Capabilities><Capability Name="internetClient" /></Capabilities></Package>
